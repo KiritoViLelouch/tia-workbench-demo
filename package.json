@@ -1,0 +1,14 @@
+{
+  "name": "tia-workbench-demo",
+  "version": "0.1.0-preview",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24.15"},
+  "scripts": {
+    "demo:graph": "node demo/graph.mjs",
+    "demo:ladder": "node demo/ladder.mjs",
+    "demo:mcp": "node demo/mcp.mjs",
+    "demo:selector": "node selector/demo.mjs",
+    "test": "node --test engineering-agent/test/*.test.mjs workbench/test/*.test.mjs selector/test/*.test.mjs"
+  }
+}

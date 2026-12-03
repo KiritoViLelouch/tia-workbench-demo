@@ -1,0 +1,10 @@
+{
+  "name": "adaptive-plc-selector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24.15"},
+  "scripts": {"test": "node --test test/*.test.mjs"},
+  "dependencies": {"exceljs": "4.4.0"},
+  "overrides": {"exceljs": {"uuid": "11.1.1", "unzipper": "0.12.3"}}
+}

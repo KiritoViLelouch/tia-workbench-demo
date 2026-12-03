@@ -1,0 +1,272 @@
+{
+  "sourceRepository": "https://github.com/KiritoViLelouch/tia-workbench",
+  "sourceCommit": "fad533b56fede2df6e97d4434e2ca7dbef75d180",
+  "migratedFiles": [
+    {
+      "sourcePath": "tia-agent-stack/workbench/lib/tutor-project-graph.mjs",
+      "releasePath": "workbench/lib/tutor-project-graph.mjs",
+      "sourceSha256": "60cdd94628aa2fe8848d4d545f8fad4f4d6e79fc91429223bef36bda0db2302e",
+      "releaseSha256": "60cdd94628aa2fe8848d4d545f8fad4f4d6e79fc91429223bef36bda0db2302e",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/lib/tutor-project-graph-primitives.mjs",
+      "releasePath": "workbench/lib/tutor-project-graph-primitives.mjs",
+      "sourceSha256": "488c3e0d7cc7b3bfa2abd61fa3bda7e6df3e808b0383afa397a484115e13321a",
+      "releaseSha256": "488c3e0d7cc7b3bfa2abd61fa3bda7e6df3e808b0383afa397a484115e13321a",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/lib/tutor-project-graph-projection.mjs",
+      "releasePath": "workbench/lib/tutor-project-graph-projection.mjs",
+      "sourceSha256": "38a22f90f32e8f9c30299e395f7d33976d6d9884d43056a42c5720d39b2bf6e3",
+      "releaseSha256": "38a22f90f32e8f9c30299e395f7d33976d6d9884d43056a42c5720d39b2bf6e3",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/lib/tutor-project-graph-simatic.mjs",
+      "releasePath": "workbench/lib/tutor-project-graph-simatic.mjs",
+      "sourceSha256": "6a0b2a0e6aea32f4d318aec351995a0b14dada8beb7a4d09e402ef14f09f9861",
+      "releaseSha256": "6a0b2a0e6aea32f4d318aec351995a0b14dada8beb7a4d09e402ef14f09f9861",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/lib/tutor-project-graph-xml.mjs",
+      "releasePath": "workbench/lib/tutor-project-graph-xml.mjs",
+      "sourceSha256": "8f3ed8c00eea743e9f678fc469fb0a0595fed74d716036e54c4e54da8bef6448",
+      "releaseSha256": "8f3ed8c00eea743e9f678fc469fb0a0595fed74d716036e54c4e54da8bef6448",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/lib/tutor-project-hmi-native.mjs",
+      "releasePath": "workbench/lib/tutor-project-hmi-native.mjs",
+      "sourceSha256": "0abc3bbb93e55b54e626c1f0f7a7002fdaecee34ee232d63b9c6ec57f7f6e771",
+      "releaseSha256": "0abc3bbb93e55b54e626c1f0f7a7002fdaecee34ee232d63b9c6ec57f7f6e771",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/fixtures/tutor-project/synthetic/DemoPlc.xml",
+      "releasePath": "workbench/fixtures/tutor-project/synthetic/DemoPlc.xml",
+      "sourceSha256": "46bd87c3528e65bb03048adb15c37d0ad57ab40e3fbe34eff4a66d62fda5e80a",
+      "releaseSha256": "46bd87c3528e65bb03048adb15c37d0ad57ab40e3fbe34eff4a66d62fda5e80a",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/fixtures/tutor-project/synthetic/DemoEvidence.xml",
+      "releasePath": "workbench/fixtures/tutor-project/synthetic/DemoEvidence.xml",
+      "sourceSha256": "5a8ddbf06f5a8323f72b8ac6cb6e25e65134e675c58ff3c6cf3c3ccc3bcfe180",
+      "releaseSha256": "5a8ddbf06f5a8323f72b8ac6cb6e25e65134e675c58ff3c6cf3c3ccc3bcfe180",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/standalone/tt-diff-01.html",
+      "releasePath": "workbench/standalone/tt-diff-01.html",
+      "sourceSha256": "c7b62b8623cd053ed09bfbc1d348d15ae2040149aaef31b6f30a9b5ac9eac91f",
+      "releaseSha256": "c7b62b8623cd053ed09bfbc1d348d15ae2040149aaef31b6f30a9b5ac9eac91f",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/fixtures/tt-diff/and-correct.json",
+      "releasePath": "workbench/fixtures/tt-diff/and-correct.json",
+      "sourceSha256": "9f638632c85b0a88d8f8af9882912bf069cc5e971a3d18b12cddfc4692cd22ef",
+      "releaseSha256": "9f638632c85b0a88d8f8af9882912bf069cc5e971a3d18b12cddfc4692cd22ef",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/fixtures/tt-diff/or-wrong.json",
+      "releasePath": "workbench/fixtures/tt-diff/or-wrong.json",
+      "sourceSha256": "347019169f692256dbf37fdd4427bac2e293d3db32e38eb87446e5bd0d5cf2c4",
+      "releaseSha256": "347019169f692256dbf37fdd4427bac2e293d3db32e38eb87446e5bd0d5cf2c4",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/test/tt-diff-01.test.mjs",
+      "releasePath": "workbench/test/tt-diff-01.test.mjs",
+      "sourceSha256": "e276c73f77b8c51f2c187e70df908bac87e9f08c255f9ab076685868e54f63f6",
+      "releaseSha256": "0243007f5abc4a461355e38381923f0d1979e741b1aa26e0e73a9fc5e5fffd2d",
+      "modification": "Keep comparator and synthetic LAD tests; omit full Tutor integration tests"
+    },
+    {
+      "sourcePath": "tia-agent-stack/workbench/test/tutor-project-graph.test.mjs",
+      "releasePath": "workbench/test/tutor-project-graph.test.mjs",
+      "sourceSha256": "0f0f1bf4d7b2f026d2750a4609f7e1465d13a8d84d71bf4984c0561fe86b1f25",
+      "releaseSha256": "bb8d5d0749ac71fdab95a30e85f0bee05d1b11ed8b48b1c4efab096c3cdd6fd1",
+      "modification": "Exclude archived native project fixture test"
+    },
+    {
+      "sourcePath": "tia-agent-stack/selector/package.json",
+      "releasePath": "selector/package.json",
+      "sourceSha256": "8b7b35daa2ad66d3b094ad34f5d8d0a05fbc5d58bd38a1778212864a7f39fd9b",
+      "releaseSha256": "f7ad68b04539e8f3121d6305a6ba3eb8bf5b2360dbeaeba065640caef7eae10e",
+      "modification": "Remove full server startup and pin uuid 11.1.1 and unzipper 0.12.3 inside ExcelJS"
+    },
+    {
+      "sourcePath": "tia-agent-stack/selector/package-lock.json",
+      "releasePath": "selector/package-lock.json",
+      "sourceSha256": "69bface2081d81c65d2757cff582fd6485e7fcefb087b43ac983f3a0959c6975",
+      "releaseSha256": "5d418f1bda2a455f0bfe2d250d0ccdceed0b5cb91e5cb445dd79174d9b5786c9",
+      "modification": "Regenerate from original lock after two audited overrides; keep ExcelJS 4.4.0"
+    },
+    {
+      "sourcePath": "tia-agent-stack/selector/lib/engine.mjs",
+      "releasePath": "selector/lib/engine.mjs",
+      "sourceSha256": "ea9497c2445b5433568ce0b23f08fae4d3f3e6fed0fdc51a11b46392baf3c827",
+      "releaseSha256": "ea9497c2445b5433568ce0b23f08fae4d3f3e6fed0fdc51a11b46392baf3c827",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/selector/lib/store.mjs",
+      "releasePath": "selector/lib/store.mjs",
+      "sourceSha256": "0e9561c09d4007e6ddce04cbcdcb693b8eea809a5813a75cab2b53c4190f0731",
+      "releaseSha256": "0e9561c09d4007e6ddce04cbcdcb693b8eea809a5813a75cab2b53c4190f0731",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/selector/lib/excel.mjs",
+      "releasePath": "selector/lib/excel.mjs",
+      "sourceSha256": "3805cdbff91740ed588dea27736b03890f75786d28aabac8b4aea00f2ffc11e5",
+      "releaseSha256": "675b684748bcd315a63c161ae354c18cf5edd3ec2ec4e1d581f38bb9db23ee33",
+      "modification": "Label sample workbook as synthetic rather than reconstructed from a user specification"
+    },
+    {
+      "sourcePath": "tia-agent-stack/selector/test/store.test.mjs",
+      "releasePath": "selector/test/store.test.mjs",
+      "sourceSha256": "815cb2dabd8b64069683c462ec9298b6950fe044e6f92123280b41018c56c4f7",
+      "releaseSha256": "815cb2dabd8b64069683c462ec9298b6950fe044e6f92123280b41018c56c4f7",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/selector/test/engine.test.mjs",
+      "releasePath": "selector/test/engine.test.mjs",
+      "sourceSha256": "d672433f4833aa73f63ea2a3b44d79ae65da2a3871efd4cf4ddf604b407bfe9f",
+      "releaseSha256": "429834a24bbc78646768452557ffcb6ae98d9c84656ab53d37e91d41dfdf890b",
+      "modification": "Omit private-seed tests; promote existing explicitly synthetic fixture to shared sample"
+    },
+    {
+      "sourcePath": "tia-agent-stack/selector/test/excel.test.mjs",
+      "releasePath": "selector/test/excel.test.mjs",
+      "sourceSha256": "1e605fcc8e7f1ff48d46bbf2b7e256b45e4b51c8940b8afd7a0ff80ed9665b0e",
+      "releaseSha256": "45e8e33212d0569cb909fac7dd294cab41a1a47215c1060392e955f392ca6f65",
+      "modification": "Replace reconstructed private workbook rows with invented test rows"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/adapters/tia/discovery.mjs",
+      "releasePath": "engineering-agent/adapters/tia/discovery.mjs",
+      "sourceSha256": "723da03ed32fb827f5d5d88ca2eaaef6b1c6593ac671faa671c52b4dfdf31504",
+      "releaseSha256": "723da03ed32fb827f5d5d88ca2eaaef6b1c6593ac671faa671c52b4dfdf31504",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/adapters/tia/capabilities.mjs",
+      "releasePath": "engineering-agent/adapters/tia/capabilities.mjs",
+      "sourceSha256": "0f3d22a03387954b55bec704312b0843edf7973797e3a4a9ad49f5cb11a42c1c",
+      "releaseSha256": "0f3d22a03387954b55bec704312b0843edf7973797e3a4a9ad49f5cb11a42c1c",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/adapters/tia/result.mjs",
+      "releasePath": "engineering-agent/adapters/tia/result.mjs",
+      "sourceSha256": "fd04c8c491cbe4cfa339c48629791760d597d0f71906813acb7b794d8d0e94b2",
+      "releaseSha256": "fd04c8c491cbe4cfa339c48629791760d597d0f71906813acb7b794d8d0e94b2",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/adapters/tia/wire-body.mjs",
+      "releasePath": "engineering-agent/adapters/tia/wire-body.mjs",
+      "sourceSha256": "a550392dc1bf681e6ed891208b1f6a9d71111b239b93a2e425b62d6459df987a",
+      "releaseSha256": "a550392dc1bf681e6ed891208b1f6a9d71111b239b93a2e425b62d6459df987a",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/contracts/task.mjs",
+      "releasePath": "engineering-agent/contracts/task.mjs",
+      "sourceSha256": "2c6eb301d30dd14845dff28bc5ec3d457ff8a45f3eb8a253af8d89168ef03b92",
+      "releaseSha256": "2c6eb301d30dd14845dff28bc5ec3d457ff8a45f3eb8a253af8d89168ef03b92",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/contracts/task-contract.schema.json",
+      "releasePath": "engineering-agent/contracts/task-contract.schema.json",
+      "sourceSha256": "402edda7c49e929eee7eef3db9014252401c4c8abfc221e1d6fcd3df34995f32",
+      "releaseSha256": "402edda7c49e929eee7eef3db9014252401c4c8abfc221e1d6fcd3df34995f32",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/project-index/address.mjs",
+      "releasePath": "engineering-agent/project-index/address.mjs",
+      "sourceSha256": "b1cd5969561fba5cc172b698a1ffa2ad80e3a7d1c1278387592f5462b7713952",
+      "releaseSha256": "b1cd5969561fba5cc172b698a1ffa2ad80e3a7d1c1278387592f5462b7713952",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/project-index/dto.mjs",
+      "releasePath": "engineering-agent/project-index/dto.mjs",
+      "sourceSha256": "5256123665c2c39d4a1cad0fa3c0b782f0443c131aca0b9d33279fe1f88943ba",
+      "releaseSha256": "5256123665c2c39d4a1cad0fa3c0b782f0443c131aca0b9d33279fe1f88943ba",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/project-index/index.mjs",
+      "releasePath": "engineering-agent/project-index/index.mjs",
+      "sourceSha256": "5f855857aa8c647ef6d1c55c9d3458a59dea092ac89dfd24c239cb4be67b4612",
+      "releaseSha256": "5f855857aa8c647ef6d1c55c9d3458a59dea092ac89dfd24c239cb4be67b4612",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/project-index/compile-diagnostics.mjs",
+      "releasePath": "engineering-agent/project-index/compile-diagnostics.mjs",
+      "sourceSha256": "762d97b94a3df900d5e79fbbc78fcd049c0c45b7f447783841080934d1d83d35",
+      "releaseSha256": "762d97b94a3df900d5e79fbbc78fcd049c0c45b7f447783841080934d1d83d35",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/test/discovery.test.mjs",
+      "releasePath": "engineering-agent/test/discovery.test.mjs",
+      "sourceSha256": "1fcb459d1109b4a4de7bcc26f9d0818378a57df05e5a86503139a9fff6a05645",
+      "releaseSha256": "1fcb459d1109b4a4de7bcc26f9d0818378a57df05e5a86503139a9fff6a05645",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/test/capabilities.test.mjs",
+      "releasePath": "engineering-agent/test/capabilities.test.mjs",
+      "sourceSha256": "075dce32ff362d3eb5c207555cc9a47a415fd893b1eb97e4cbeaa63373fc8262",
+      "releaseSha256": "075dce32ff362d3eb5c207555cc9a47a415fd893b1eb97e4cbeaa63373fc8262",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/test/result.test.mjs",
+      "releasePath": "engineering-agent/test/result.test.mjs",
+      "sourceSha256": "a88d81c12fb7fd180ebc20dc8082035e76ecf3fef5f2d8498d795aa45a99f00c",
+      "releaseSha256": "a88d81c12fb7fd180ebc20dc8082035e76ecf3fef5f2d8498d795aa45a99f00c",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/test/wire-body.test.mjs",
+      "releasePath": "engineering-agent/test/wire-body.test.mjs",
+      "sourceSha256": "ad5134fc1aad5b17097788ba7659d1a3037be128cbfbc7292b443c00222c9fc4",
+      "releaseSha256": "ad5134fc1aad5b17097788ba7659d1a3037be128cbfbc7292b443c00222c9fc4",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/test/project-index.test.mjs",
+      "releasePath": "engineering-agent/test/project-index.test.mjs",
+      "sourceSha256": "50ff829bc9954afec13287ed2a5db6f044c949c0adf8564c8add2f71894581df",
+      "releaseSha256": "50ff829bc9954afec13287ed2a5db6f044c949c0adf8564c8add2f71894581df",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/engineering-agent/test/compile-diagnostics.test.mjs",
+      "releasePath": "engineering-agent/test/compile-diagnostics.test.mjs",
+      "sourceSha256": "36aca493cfcf949959999ba2401bc7b6f08c4e02646bcd85660c329356a8cbaf",
+      "releaseSha256": "36aca493cfcf949959999ba2401bc7b6f08c4e02646bcd85660c329356a8cbaf",
+      "modification": "Byte-for-byte extraction"
+    },
+    {
+      "sourcePath": "tia-agent-stack/selector/test/engine.test.mjs",
+      "releasePath": "selector/fixtures/synthetic-catalog.mjs",
+      "sourceSha256": "d672433f4833aa73f63ea2a3b44d79ae65da2a3871efd4cf4ddf604b407bfe9f",
+      "releaseSha256": "c82f8058f20b1086c2ef5c57816d280803b4c3db89be5c19836ec241144b9a5b",
+      "modification": "Extract synthetic regression catalog as demo input"
+    }
+  ]
+}

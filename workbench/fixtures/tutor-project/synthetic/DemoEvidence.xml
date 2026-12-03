@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SYNTHETIC teaching fixture. Not a WinCC/TO native export and not importable to TIA. -->
+<TutorProjectEvidence schemaVersion="1" tiaVersion="V20" plcScope="single-export-set">
+  <TechnologyObject name="VirtualTankPid" type="PID_Compact" instanceDb="VirtualPidDb"/>
+  <Hmi name="ClassicDemo" dialect="Classic">
+    <Tag table="VirtualTags" name="ClassicRun" plcSymbol="VirtualDemo.StartRequest"/>
+    <Tag table="VirtualTags" name="ClassicLamp" plcSymbol="VirtualDemo.LampCommand"/>
+    <Screen name="VirtualLamp">
+      <Item name="RequestLamp" type="Button"><Command event="Press" action="SetBit" table="VirtualTags" tag="ClassicRun"/></Item>
+      <Item name="LampStatus" type="Lamp"><Display property="Visible" table="VirtualTags" tag="ClassicLamp"/></Item>
+    </Screen>
+  </Hmi>
+  <Hmi name="UnifiedDemo" dialect="Unified">
+    <Tag table="VirtualTags" name="UnifiedRun" plcSymbol="VirtualDemo.StartRequest"/>
+    <Tag table="VirtualTags" name="UnifiedLamp" plcSymbol="VirtualDemo.LampCommand"/>
+    <Tag table="VirtualTags" name="TargetTemperature" plcSymbol="VirtualDemo.VirtualSP"/>
+    <Tag table="VirtualTags" name="MeasuredTemperature" plcSymbol="VirtualDemo.VirtualPV"/>
+    <Tag table="VirtualTags" name="UnverifiedTrend" plcSymbol="VirtualDemo.MissingMeasurement"/>
+    <Screen name="ControlOverview">
+      <Item name="RequestLamp" type="Button"><Command event="Tapped" action="SetTag" table="VirtualTags" tag="UnifiedRun"/></Item>
+      <Item name="LampStatus" type="Rectangle"><Display property="Visible" table="VirtualTags" tag="UnifiedLamp"/></Item>
+      <Item name="TargetReading" type="IOField"><Display property="ProcessValue" table="VirtualTags" tag="TargetTemperature"/></Item>
+      <Item name="ActualReading" type="IOField"><Display property="ProcessValue" table="VirtualTags" tag="MeasuredTemperature"/></Item>
+      <Item name="TrendPending" type="Trend"><Display property="ProcessValue" table="VirtualTags" tag="UnverifiedTrend"/></Item>
+    </Screen>
+  </Hmi>
+</TutorProjectEvidence>

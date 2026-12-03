@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QajHcVKHaYqzVxzOHc2oFvSWkhHytzjOSlK8A8FxnLk=' 'sha256-UTKAbAbmi7kcLfWtCTxoIdCPKJUSYGhYKVWgwMenGns='; style-src 'sha256-D/055PA6/3AKFRZ6Ikhq1BJ5nseDYP1CWoh5eJpFTKI='; base-uri 'none'; form-action 'none'">
+  <title>离线真值表对照</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+      color: #192c2b;
+      background: #f3f6f2;
+      --muted: #516561;
+      --surface: #fff;
+      --line: #ccd9d2;
+      --teal: #135d52;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1080px, calc(100% - 48px)); margin: 0 auto; padding: 45px 0; }
+    header { border-top: 4px solid #2d7a68; padding-top: 21px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: -.035em; }
+    header p, .hint { color: var(--muted); line-height: 1.55; }
+    header p { margin: 9px 0 0; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .controls label, .editor label { font-weight: 650; }
+    button, select { font: inherit; border: 1px solid #a9bcb3; border-radius: 7px; padding: 9px 12px; background: var(--surface); color: inherit; }
+    button { cursor: pointer; font-weight: 650; }
+    button:hover { background: #e7efeb; }
+    .compare { background: var(--teal); border-color: var(--teal); color: #fff; margin-left: auto; }
+    .compare:hover { background: #104c43; }
+    :focus-visible { outline: 2px solid #1b7668; outline-offset: 3px; }
+    .result {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 5px solid #8a9d94;
+      border-radius: 9px;
+      margin-bottom: 18px;
+      padding: 17px 20px;
+      overflow-wrap: anywhere;
+    }
+    .result[data-state="match"] { border-left-color: #27836c; background: #eff8f1; }
+    .result[data-state="mismatch"] { border-left-color: #975314; background: #fff7e9; }
+    .result[data-state="invalid"] { border-left-color: #a43c35; background: #fff1ef; }
+    .result h2 { margin: 0; font-size: 1.15rem; }
+    .result p { margin: 7px 0 0; line-height: 1.55; }
+    .result ul { padding-left: 1.4em; margin-bottom: 0; line-height: 1.55; }
+    .result li + li { margin-top: 5px; }
+    .comparison-note { color: var(--muted); font-size: .88rem; }
+    .editors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .editor { border: 1px solid var(--line); border-radius: 9px; background: var(--surface); overflow: hidden; }
+    .editor label { display: block; padding: 13px 15px; border-bottom: 1px solid var(--line); }
+    textarea {
+      display: block; width: 100%; padding: 13px 15px; resize: vertical;
+      min-height: 252px; border: 0; background: #fcfdfb; color: #21372f;
+      font: .875rem/1.58 Consolas, "SFMono-Regular", monospace;
+      tab-size: 2;
+    }
+    textarea:focus-visible { outline-offset: -2px; }
+    textarea[aria-invalid="true"] { box-shadow: inset 0 -3px #a43c35; }
+    .hint { margin: 12px 0 0; font-size: .9rem; }
+    code { font-family: Consolas, monospace; }
+    @media (max-width: 700px) {
+      main { width: calc(100% - 28px); padding: 24px 0; }
+      .editors { grid-template-columns: 1fr; }
+      .compare { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>离线真值表对照</h1>
+      <p>粘贴期望和实际两份真值表，找出按二进制顺序排列的第一处差异。</p>
+    </header>
+
+    <div class="controls">
+      <label for="example">合成示例</label>
+      <select id="example">
+        <option value="and">AND 对 AND</option>
+        <option value="or">AND 对 OR</option>
+        <option value="only-b">AND 对仅 B</option>
+        <option value="nc-a">AND 对常闭 A 串常开 B</option>
+        <option value="three">三位输入</option>
+        <option value="invalid">无效行</option>
+      </select>
+      <button type="button" id="load">载入示例</button>
+      <button type="button" id="compare" class="compare">比较真值表</button>
+    </div>
+
+    <section id="result" class="result" aria-live="polite" aria-atomic="true" aria-labelledby="outcome">
+      <h2 id="outcome"></h2>
+      <p id="details"></p>
+      <p id="note" class="comparison-note" hidden>结果仅依据两表提交的值，无法据此确定接线原因。</p>
+      <ul id="errors" hidden></ul>
+    </section>
+
+    <div class="editors">
+      <div class="editor">
+        <label for="expected">期望真值表</label>
+        <textarea id="expected" rows="10" spellcheck="false" aria-describedby="format-note"></textarea>
+      </div>
+      <div class="editor">
+        <label for="actual">实际真值表</label>
+        <textarea id="actual" rows="10" spellcheck="false" aria-describedby="format-note"></textarea>
+      </div>
+    </div>
+    <p id="format-note" class="hint">使用 <code>tt-diff/1</code> JSON。两表须包含相同的 1–10 个有序输入名、同名输出和完整行。同一表内，输出名不得与任何输入名相同。每行的 <code>in</code> 与 <code>out</code> 都用 0/1 字符串，行可以任意排列。</p>
+  </main>
+
+  <script id="truth-table-core">
+    "use strict";
+
+    const truthTables = (() => {
+      const schema = "tt-diff/1";
+
+      function hasFields(value, keys) {
+        return value !== null && typeof value === "object" && !Array.isArray(value)
+          && Object.keys(value).length === keys.length
+          && keys.every(key => Object.hasOwn(value, key));
+      }
+
+      function inputAt(index, width) {
+        return index.toString(2).padStart(width, "0");
+      }
+
+      function jsonPosition(source, index) {
+        const lines = source.slice(0, index).split(/\r\n|\r|\n/);
+        return "JSON 第 " + lines.length + " 行、第 " + (lines.at(-1).length + 1) + " 列";
+      }
+
+      function scanMembers(source) {
+        // The input is already valid JSON syntax. A colon outside a string can
+        // only follow a property name, and braces delimit each object's scope.
+        const objects = [];
+        let previous;
+        let outputIndex;
+        for (const token of source.matchAll(/"(?:[^"\\]|\\.)*"|[{}:]/gs)) {
+          if (token[0] === "{") {
+            objects.push(new Set());
+          } else if (token[0] === "}") {
+            objects.pop();
+          } else if (token[0] === ":") {
+            const name = JSON.parse(previous[0]);
+            const names = objects.at(-1);
+            if (names.has(name)) {
+              return { duplicate: { name, index: previous.index } };
+            }
+            names.add(name);
+            if (objects.length === 1 && name === "output") outputIndex = previous.index;
+          }
+          previous = token;
+        }
+        return { outputIndex };
+      }
+
+      function readTable(source, label) {
+        const errors = [];
+        const issue = (code, message) => errors.push({ label, code, message });
+        let table;
+        try {
+          table = JSON.parse(source);
+        } catch {
+          issue("INVALID_JSON", "请输入有效的 JSON。");
+          return { errors };
+        }
+
+        const { duplicate, outputIndex } = scanMembers(source);
+        if (duplicate) {
+          issue("DUPLICATE_MEMBER", jsonPosition(source, duplicate.index) + "重复了字段 "
+            + JSON.stringify(duplicate.name) + "。");
+          return { errors };
+        }
+
+        if (!hasFields(table, ["schema", "inputs", "output", "rows"]) || table.schema !== schema) {
+          issue("TABLE_SCHEMA", "须使用 tt-diff/1，并且仅包含 schema、inputs、output 和 rows。");
+          return { errors };
+        }
+
+        const { inputs, output, rows } = table;
+        if (!Array.isArray(inputs) || inputs.length < 1 || inputs.length > 10) {
+          issue("INPUT_WIDTH", "输入位数必须为 1–10。");
+          return { errors };
+        }
+        const width = inputs.length;
+        const validName = name => typeof name === "string" && name.trim() !== "";
+        if (!inputs.every(validName) || new Set(inputs).size !== width) {
+          issue("INPUT_NAMES", "输入名必须为不重复的非空字符串。");
+        }
+        if (!validName(output)) {
+          issue("OUTPUT_NAME", "输出名必须是非空字符串。");
+        } else {
+          const inputIndex = inputs.indexOf(output);
+          if (inputIndex !== -1) {
+            issue("OUTPUT_INPUT_COLLISION", jsonPosition(source, outputIndex) + '的字段 "output" 与 "inputs" 第 '
+              + (inputIndex + 1) + " 项同名（" + JSON.stringify(output) + "）。");
+          }
+        }
+        if (!Array.isArray(rows)) {
+          issue("ROWS_TYPE", "rows 必须是数组。");
+          return { errors };
+        }
+
+        const count = 2 ** width;
+        if (rows.length > count) {
+          issue("EXTRA_ROWS", "最多允许 " + count + " 行，当前有 " + rows.length + " 行。");
+          return { errors };
+        }
+
+        const seen = new Set();
+        const values = new Array(count);
+        rows.forEach((row, index) => {
+          const position = "第 " + (index + 1) + " 行";
+          if (!hasFields(row, ["in", "out"])) {
+            issue("ROW_SHAPE", position + "必须仅包含 in 和 out。");
+            return;
+          }
+          if (typeof row.in !== "string" || row.in.length !== width || /[^01]/.test(row.in)) {
+            issue("ROW_INPUT", position + "的 in 必须是 " + width + " 位二进制字符串。");
+            return;
+          }
+          const key = Number.parseInt(row.in, 2);
+          if (seen.has(key)) {
+            issue("DUPLICATE_ROW", position + "重复了输入 " + row.in + "。");
+          }
+          seen.add(key);
+          if (row.out !== "0" && row.out !== "1") {
+            issue("ROW_OUTPUT", position + "的 out 必须是字符串 \"0\" 或 \"1\"。");
+          } else {
+            values[key] = row.out;
+          }
+        });
+
+        if (seen.size !== count) {
+          const sample = [];
+          for (let index = 0; index < count && sample.length < 4; index += 1) {
+            if (!seen.has(index)) sample.push(inputAt(index, width));
+          }
+          issue("MISSING_ROWS", "缺少 " + (count - seen.size) + " 个有效输入行，包括 " + sample.join("、") + "。");
+        }
+        if (errors.length) return { errors };
+        return { errors, inputs, output, values };
+      }
+
+      function compare(expectedText, actualText) {
+        const expected = readTable(expectedText, "expected");
+        const actual = readTable(actualText, "actual");
+        const errors = [...expected.errors, ...actual.errors];
+        if (errors.length) return { status: "invalid", errors };
+
+        if (expected.output !== actual.output || expected.inputs.length !== actual.inputs.length
+            || expected.inputs.some((name, index) => actual.inputs[index] !== name)) {
+          return { status: "invalid", errors: [{
+            label: "both",
+            code: "TABLE_MISMATCH",
+            message: "两表的输入名及顺序、输出名必须相同。"
+          }] };
+        }
+
+        const rowCount = expected.values.length;
+        let firstDifference = null;
+        let mismatchCount = 0;
+        for (let index = 0; index < rowCount; index += 1) {
+          if (expected.values[index] === actual.values[index]) continue;
+          mismatchCount += 1;
+          if (firstDifference === null) {
+            firstDifference = {
+              input: inputAt(index, expected.inputs.length),
+              expected: expected.values[index],
+              actual: actual.values[index]
+            };
+          }
+        }
+        return {
+          status: mismatchCount ? "mismatch" : "match",
+          rowCount, mismatchCount, firstDifference, inputs: expected.inputs
+        };
+      }
+
+      return { compare };
+    })();
+  </script>
+  <script id="truth-table-ui">
+    "use strict";
+
+    const expected = document.getElementById("expected");
+    const actual = document.getElementById("actual");
+    const example = document.getElementById("example");
+    const result = document.getElementById("result");
+    const outcome = document.getElementById("outcome");
+    const details = document.getElementById("details");
+    const note = document.getElementById("note");
+    const errors = document.getElementById("errors");
+
+    function render(state, title, detail) {
+      result.dataset.state = state;
+      outcome.textContent = title;
+      details.textContent = detail;
+      note.hidden = state !== "mismatch";
+      errors.replaceChildren();
+      errors.hidden = true;
+      expected.removeAttribute("aria-invalid");
+      actual.removeAttribute("aria-invalid");
+    }
+
+    function showComparison() {
+      const comparison = truthTables.compare(expected.value, actual.value);
+      if (comparison.status === "invalid") {
+        render("invalid", "输入无效", "请修正下列输入后重新比较。");
+        const labels = { expected: "期望表", actual: "实际表", both: "两表" };
+        for (const { label, code, message } of comparison.errors) {
+          const item = document.createElement("li");
+          item.textContent = labels[label] + " · " + code + " · " + message;
+          errors.append(item);
+          if (label !== "actual") expected.setAttribute("aria-invalid", "true");
+          if (label !== "expected") actual.setAttribute("aria-invalid", "true");
+        }
+        errors.hidden = false;
+        return;
+      }
+
+      if (comparison.status === "match") {
+        render("match", "两表一致", "已比较 " + comparison.rowCount + " 行，未发现差异。");
+        return;
+      }
+
+      const difference = comparison.firstDifference;
+      const assignments = comparison.inputs.map((name, index) => name + "=" + difference.input[index]).join("，");
+      render("mismatch", "发现 " + comparison.mismatchCount + " 处差异",
+        "首个差异（" + difference.input + "）· " + assignments
+        + "。期望 " + difference.expected + "，实际 " + difference.actual + "。");
+    }
+
+    function makeExample(inputs, bits) {
+      const rows = [...bits].map((out, index) =>
+        "    " + JSON.stringify({ in: index.toString(2).padStart(inputs.length, "0"), out })
+      );
+      return "{\n  \"schema\": \"tt-diff/1\",\n  \"inputs\": " + JSON.stringify(inputs)
+        + ",\n  \"output\": \"Y\",\n  \"rows\": [\n" + rows.join(",\n") + "\n  ]\n}";
+    }
+
+    function loadExample() {
+      if (example.value === "three") {
+        expected.value = makeExample(["A", "B", "C"], "00000001");
+        actual.value = makeExample(["A", "B", "C"], "00000011");
+      } else {
+        const values = { and: "0001", or: "0111", "only-b": "0101", "nc-a": "0100", invalid: "0X01" };
+        expected.value = makeExample(["A", "B"], values.and);
+        actual.value = makeExample(["A", "B"], values[example.value]);
+      }
+      showComparison();
+    }
+
+    function markEdited() {
+      render("pending", "输入已更改", "点击「比较真值表」检查这两份表。");
+    }
+
+    document.getElementById("load").addEventListener("click", loadExample);
+    document.getElementById("compare").addEventListener("click", showComparison);
+    expected.addEventListener("input", markEdited);
+    actual.addEventListener("input", markEdited);
+    loadExample();
+  </script>
+</body>
+</html>

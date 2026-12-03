@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SYNTHETIC teaching fixture in a SimaticML-shaped subset. Not an exported or compiled TIA V20 project. -->
+<Document>
+  <Engineering version="V20"/>
+  <SW.Blocks.GlobalDB>
+    <AttributeList>
+      <Name>VirtualDemo</Name><Number>10</Number>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5"><Section Name="Static">
+        <Member Name="StartRequest" Datatype="Bool"/><Member Name="StopRequest" Datatype="Bool"/><Member Name="LampCommand" Datatype="Bool"/>
+        <Member Name="VirtualSP" Datatype="Real"/><Member Name="VirtualPV" Datatype="Real"/><Member Name="VirtualOutput" Datatype="Real"/>
+      </Section></Sections></Interface>
+    </AttributeList>
+  </SW.Blocks.GlobalDB>
+  <SW.Blocks.InstanceDB><AttributeList><Name>VirtualPidDb</Name><Number>11</Number></AttributeList></SW.Blocks.InstanceDB>
+  <SW.Blocks.OB>
+    <AttributeList><Name>VirtualLampCycle</Name><Number>1</Number><SecondaryType>ProgramCycle</SecondaryType><ProgrammingLanguage>LAD</ProgrammingLanguage>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5"/></Interface>
+    </AttributeList>
+    <ObjectList>
+      <SW.Blocks.CompileUnit><AttributeList><ProgrammingLanguage>LAD</ProgrammingLanguage><NetworkSource>
+        <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+          <Parts>
+            <Part Name="Coil" UId="3"/>
+            <Access Scope="GlobalVariable" UId="12"><Symbol><Component Name="VirtualDemo"/><Component Name="StopRequest"/></Symbol></Access>
+            <Part Name="Contact" UId="2"><Negated Name="operand"/></Part>
+            <Access Scope="GlobalVariable" UId="13"><Symbol><Component Name="VirtualDemo"/><Component Name="LampCommand"/></Symbol></Access>
+            <Part Name="Contact" UId="1"/>
+            <Access Scope="GlobalVariable" UId="11"><Symbol><Component Name="VirtualDemo"/><Component Name="StartRequest"/></Symbol></Access>
+          </Parts>
+          <Wires>
+            <Wire UId="21"><NameCon UId="2" Name="out"/><NameCon UId="3" Name="in"/></Wire>
+            <Wire UId="22"><IdentCon UId="11"/><NameCon UId="1" Name="operand"/></Wire>
+            <Wire UId="23"><Powerrail/><NameCon UId="1" Name="in"/></Wire>
+            <Wire UId="24"><IdentCon UId="12"/><NameCon UId="2" Name="operand"/></Wire>
+            <Wire UId="25"><NameCon UId="1" Name="out"/><NameCon UId="2" Name="in"/></Wire>
+            <Wire UId="26"><IdentCon UId="13"/><NameCon UId="3" Name="operand"/></Wire>
+          </Wires>
+        </FlgNet>
+      </NetworkSource></AttributeList></SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit><AttributeList><ProgrammingLanguage>LAD</ProgrammingLanguage><NetworkSource>
+        <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+          <Parts><Part Name="TON" UId="1"/><Call UId="2"><CallInfo Name="VirtualNested" BlockType="FB"><Instance Scope="LocalVariable"><Component Name="NestedInstance"/></Instance></CallInfo></Call></Parts>
+          <Wires><Wire UId="3"><Powerrail/><NameCon UId="1" Name="in"/></Wire><Wire UId="4"><NameCon UId="1" Name="out"/><NameCon UId="2" Name="in"/></Wire></Wires>
+        </FlgNet>
+      </NetworkSource></AttributeList></SW.Blocks.CompileUnit>
+    </ObjectList>
+  </SW.Blocks.OB>
+  <SW.Blocks.OB>
+    <AttributeList><Name>VirtualTankSample</Name><Number>30</Number><SecondaryType>CyclicInterrupt</SecondaryType><ProgrammingLanguage>LAD</ProgrammingLanguage>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5"/></Interface>
+    </AttributeList>
+    <ObjectList><SW.Blocks.CompileUnit><AttributeList><ProgrammingLanguage>LAD</ProgrammingLanguage><NetworkSource>
+      <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+        <Parts>
+          <Call UId="1"><CallInfo Name="PID_Compact" BlockType="SystemFB">
+            <Instance Scope="GlobalVariable"><Component Name="VirtualPidDb"/></Instance>
+            <Parameter Name="Setpoint" Section="Input"/><Parameter Name="Input" Section="Input"/><Parameter Name="Output" Section="Output"/>
+          </CallInfo></Call>
+          <Access Scope="GlobalVariable" UId="2"><Symbol><Component Name="VirtualDemo"/><Component Name="VirtualSP"/></Symbol></Access>
+          <Access Scope="GlobalVariable" UId="3"><Symbol><Component Name="VirtualDemo"/><Component Name="VirtualPV"/></Symbol></Access>
+          <Access Scope="GlobalVariable" UId="4"><Symbol><Component Name="VirtualDemo"/><Component Name="VirtualOutput"/></Symbol></Access>
+        </Parts>
+        <Wires>
+          <Wire UId="11"><Powerrail/><NameCon UId="1" Name="in"/></Wire>
+          <Wire UId="12"><NameCon UId="1" Name="Setpoint"/><IdentCon UId="2"/></Wire>
+          <Wire UId="13"><IdentCon UId="3"/><NameCon UId="1" Name="Input"/></Wire>
+          <Wire UId="14"><NameCon UId="1" Name="Output"/><IdentCon UId="4"/></Wire>
+        </Wires>
+      </FlgNet>
+    </NetworkSource></AttributeList></SW.Blocks.CompileUnit></ObjectList>
+  </SW.Blocks.OB>
+</Document>
