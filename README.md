@@ -66,7 +66,7 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies, historical u
 
 ## Licensing
 
-The root distribution terms are pending owner approval in this local candidate. Installed dependencies retain their respective licenses.
+Project-owned code, documentation and synthetic samples are available under the [MIT License](LICENSE). Third-party materials retain their respective terms, listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Independence
 
