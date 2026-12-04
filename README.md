@@ -1,53 +1,27 @@
+<div align="center">
+
 # TIA Workbench
 
-**English** · [简体中文](README.zh-CN.md)
+**Trace a PLC claim back to its evidence.**
 
-**A local engineering workbench for tracing PLC findings back to source artifacts and reproducible checks.** Given a PLC/HMI export, a logic expectation, or a bill of materials, the workbench can show what it observed, what it inferred, and where the evidence runs out.
+Inspect PLC/HMI exports, find the first ladder-logic counterexample, and check a bill of materials against its source data.
 
-The public preview runs four independent demos on synthetic data. The core runs on Node.js 24.15+ and a browser, with no TIA Portal installation, model API, or PLC hardware required.
+[![Offline CI](https://github.com/KiritoViLelouch/tia-workbench-demo/actions/workflows/offline.yml/badge.svg?branch=main)](https://github.com/KiritoViLelouch/tia-workbench-demo/actions/workflows/offline.yml)
+[![Node.js 24.15+](https://img.shields.io/badge/Node.js-24.15%2B-0f766e)](#quick-start)
+[![License: MIT](https://img.shields.io/badge/license-MIT-5b6877)](LICENSE)
 
-## Architecture
+**English** · [简体中文](README.zh-CN.md)<br />
+[Quick start](#quick-start) · [Engineering workflows](#engineering-workflows) · [Verification](#verification)
 
-```mermaid
-flowchart LR
-    XML["PLC and HMI exports"] --> Graph["Evidence graph"] --> Trace["Typed relations, source locators, gaps"]
-    Logic["Boolean spec and candidate"] --> Compare["Truth-table comparator"] --> Diff["First counterexample"]
-    Book["XLSX, product claims, requirements"] --> Select["Selector rules"] --> Audit["SQLite and XLSX audit"]
-    Bridge["Loopback MCP endpoint"] --> Discover["Discovery client"] --> Receipt["Catalog fingerprint"]
-    DTO["Project snapshot and compiler reports"] --> Evaluate["Project index and compile gate"] --> Verdict["Scope and diagnostic findings"]
-```
+</div>
 
-Each row has its own input contract and result. The MCP demo captures a tool catalog, and the project index and compile gate process separately supplied artifacts. [Architecture notes](docs/architecture.md) · [Capability matrix](docs/capabilities.md)
+<img src="docs/images/truth-table-mismatch.png" alt="TIA Workbench truth-table comparator showing two differences between AND and OR, with the first counterexample at input 01" width="100%" />
 
-## How the checks work
+<sub>The offline comparator, running with two synthetic inputs. At A=0 and B=1, the specification expects 0 and the candidate returns 1.</sub>
 
-### Evidence graph
+## Quick start
 
-The graph reads supported structures from bounded PLC/HMI export files and emits typed nodes, relations, and unresolved gaps. An evidence record carries an artifact ID, a source object path, a result locator, and the source content's SHA-256. Relations link back to the records that support them. The graph fingerprint identifies the input set independently of upload order.
-
-In the demo, a coil for `VirtualDemo.LampCommand` is **OBSERVED** in the PLC export. The `ClassicRun → StartRequest` relationship is **INFERRED** from HMI and PLC records. `UnverifiedTrend` stays **UNKNOWN** because its PLC symbol cannot be resolved. [Graph implementation](workbench/lib/tutor-project-graph.mjs) · [Synthetic exports](workbench/fixtures/tutor-project/synthetic/)
-
-### Ladder counterexamples
-
-The comparator checks two complete single-output Boolean tables over **1–10 named inputs**. It aligns rows by input bit pattern, reports the number of disagreements, and returns the first counterexample in deterministic order. Invalid or duplicate assignments fail validation before comparison.
-
-For an AND specification and an OR candidate, the first disagreement is `01`, with expected output `0` and actual output `1`. The corrected series-contact case matches all four rows. [CLI demo](demo/ladder.mjs) · [Standalone comparator](workbench/standalone/tt-diff-01.html)
-
-![The offline truth-table comparator shows the first mismatch at input 01](docs/images/truth-table-mismatch.png)
-
-### MCP discovery and engineering evidence
-
-The [MCP client](engineering-agent/adapters/tia/discovery.mjs) accepts a numeric loopback HTTP endpoint and rejects redirects. It sends `initialize`, `notifications/initialized`, and paginated `tools/list`, then hashes the sorted tool descriptors. The demo uses a disposable synthetic server. Discovery leaves Portal binding `unknown` and sends no tool invocation.
-
-The [project index](engineering-agent/project-index/index.mjs) resolves objects from a supplied, frozen snapshot by project identity and exact path. Missing coverage and ambiguous matches stay visible. The [compile gate](engineering-agent/project-index/compile-diagnostics.mjs) checks the target context and diagnostic coverage before accepting a clean result. Blocking diagnostics fail the gate. With incomplete evidence, the gate cannot establish a pass.
-
-### Hardware selection
-
-The [Selector](selector/lib/engine.mjs) ties BOM lines to product IDs while retaining the original worksheet cells. It evaluates product attributes from verified evidence, records conflicts with their evidence IDs, and aggregates mandatory checks. A mandatory failure yields `FAIL`. With no failure, an unresolved mandatory check yields `UNKNOWN`. When every mandatory check passes, the result is `PASS`.
-
-The demo tests a valid synthetic configuration, a six-point requirement against a four-channel module, and conflicting claims about the channel count. It reopens the SQLite database and reads back the exported workbook to verify source cells, quantities, check rows, and evidence IDs. [Selector demo](selector/demo.mjs) · [Workbook output guide](docs/getting-started.md#hardware-selection)
-
-## Run it locally
+Use Node.js 24.15 or newer. These three demos run after cloning, without installing any dependencies.
 
 ```sh
 git clone https://github.com/KiritoViLelouch/tia-workbench-demo.git
@@ -57,7 +31,7 @@ node demo/ladder.mjs
 node demo/mcp.mjs
 ```
 
-Install the locked dependencies for Selector and the full test suite. On Windows PowerShell, use `npm.cmd` if the PowerShell shim is blocked.
+Install the locked Selector dependencies to run the BOM workflow and the test suite. In Windows PowerShell, use `npm.cmd` if the npm script shim is blocked.
 
 ```sh
 npm ci --prefix selector --ignore-scripts --no-audit --no-fund
@@ -65,16 +39,69 @@ node selector/demo.mjs
 npm test
 ```
 
-Open `workbench/standalone/tt-diff-01.html` from your local checkout to use the comparator in a browser. The Selector command prints the directory containing `synthetic-input.xlsx`, `selector.sqlite3`, and `selector-validation.xlsx`. [Full walkthrough](docs/getting-started.md)
+You can also open `workbench/standalone/tt-diff-01.html` from the local checkout in a browser. All four demos use synthetic inputs and run without TIA Portal, model APIs, or PLC hardware. [Full walkthrough](docs/getting-started.md)
 
-## Verification and scope
+## Engineering workflows
 
-- **Public preview.** The clean release checkout passed 123 tests with the optional Chrome check enabled. Hosted offline CI passed on Windows and Ubuntu. [Validation record](docs/validation.md) · [GitHub Actions](https://github.com/KiritoViLelouch/tia-workbench-demo/actions/workflows/offline.yml)
-- **Historical native evidence.** The validation record contains separate V21 receipts for bulk block and tag exports and a LAD import/compile/readback receipt. The import receipt explicitly records `saved: false` and `downloaded: false`. [Receipt scope](docs/validation.md#historical-native-observations)
-- **Execution boundary.** The public distribution contains no native bridge, engineering write path, simulation, or physical validation workflow. An authorized local bridge can be used for optional catalog discovery. [Native discovery prerequisites](docs/getting-started.md#optional-local-native-discovery) · [Limitations](docs/limitations.md) · [Roadmap](docs/roadmap.md)
+### Trace a PLC/HMI relationship
 
-## Source and license
+The graph turns supported export structures into typed nodes, relations, and gaps. Each evidence record has an artifact ID, source object path, result locator, and content SHA-256. A relation points back to its supporting records. The graph fingerprint identifies the input set independently of upload order.
 
-This preview is extracted from TIA Workbench development commit `fad533b`. The source map records SHA-256 values and file origins. Project-owned code, documentation, and synthetic samples are available under MIT. Third-party materials retain their respective terms. [Provenance](docs/provenance.md) · [Source map](docs/source-map.json) · [Contributions](CONTRIBUTIONS.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+| Result from `demo/graph.mjs` | Evidence |
+| --- | --- |
+| **OBSERVED** · `VirtualDemo.LampCommand` | The PLC export directly records the coil. |
+| **INFERRED** · `ClassicRun → StartRequest` | The relationship is derived from matching HMI and PLC records. |
+| **UNKNOWN** · `UnverifiedTrend` | The referenced PLC symbol cannot be resolved from the supplied data. |
 
-TIA Workbench is an independent research project and is not affiliated with or endorsed by Siemens.
+[Graph implementation](workbench/lib/tutor-project-graph.mjs) · [Synthetic exports](workbench/fixtures/tutor-project/synthetic/)
+
+### Find and resolve a ladder-logic mismatch
+
+The comparator aligns two complete, single-output truth tables by input bit pattern. It supports 1–10 named inputs, rejects invalid or duplicate assignments, and returns the disagreement count and the first counterexample in a fixed order.
+
+In the screenshot above, the OR candidate disagrees with the AND specification on two rows. Select **AND 对 AND**, then **载入示例** (load example) and **比较真值表** (compare) to re-run the check with the corrected series-contact case. All four rows match.
+
+<img src="docs/images/truth-table-match.png" alt="The same comparator showing that all four rows match after selecting the corrected AND case" width="100%" />
+
+<sub>The corrected synthetic case in the same offline comparator. <a href="demo/ladder.mjs">Run both cases from the command line</a>.</sub>
+
+### Discover a bridge and inspect engineering evidence
+
+The MCP client accepts a numeric loopback HTTP endpoint and rejects redirects. It performs the following exchange with a disposable synthetic server and hashes the sorted tool descriptors.
+
+```text
+initialize → notifications/initialized → tools/list
+result: catalogSha256, portalBinding = "unknown"
+```
+
+Discovery sends no tool invocation. The project index and compile gate take separate, supplied artifacts. The index resolves objects by project identity and exact path. The gate rejects blocking diagnostics and requires sufficient evidence about the target and diagnostic coverage before it can pass. [MCP client](engineering-agent/adapters/tia/discovery.mjs) · [Project index](engineering-agent/project-index/index.mjs) · [Compile gate](engineering-agent/project-index/compile-diagnostics.mjs)
+
+### Check a BOM against its evidence
+
+Selector links BOM rows to product IDs and retains the original worksheet cells. Rules evaluate attributes supported by verified evidence. Each check keeps its evidence IDs and unresolved inputs, including conflicting claims.
+
+| Demo case | Result |
+| --- | --- |
+| The synthetic configuration meets all mandatory rules | `PASS` |
+| Six points are required and the module has four channels | `FAIL` |
+| Channel-count evidence conflicts | `UNKNOWN` |
+
+The demo writes the input workbook, a SQLite database, and a validation workbook. It reopens the database and reads the export back to verify source cells, quantities, rule results, and evidence IDs. [Selector demo](selector/demo.mjs) · [Workbook output guide](docs/getting-started.md#hardware-selection)
+
+## Verification
+
+| Scope | Evidence |
+| --- | --- |
+| Public offline preview | 123 tests in a clean local checkout with the optional Chrome assertion enabled. Hosted CI passed on Windows and Ubuntu. |
+| Historical native TIA V21 | Separate receipts cover bulk program-block and tag-table exports. The LAD import, compile, and readback receipt records `saved: false` and `downloaded: false`. |
+| Public execution boundary | The preview ships the offline tools and discovery client. Engineering writes, simulation, and physical PLC validation remain outside this preview. |
+
+[Validation and receipt scope](docs/validation.md) · [Optional native discovery](docs/getting-started.md#optional-local-native-discovery) · [Limitations](docs/limitations.md)
+
+## Project records
+
+- [Architecture](docs/architecture.md) · [Capability matrix](docs/capabilities.md) · [Roadmap](docs/roadmap.md)
+- [Contributions](CONTRIBUTIONS.md) · [Provenance](docs/provenance.md) · [File-level source map](docs/source-map.json)
+- [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+This preview is derived from development commit `fad533b`. TIA Workbench is an independent research project and is not affiliated with or endorsed by Siemens.
