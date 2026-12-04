@@ -1,0 +1,37 @@
+{
+  "sourceRevision": "fad533b56fede2df6e97d4434e2ca7dbef75d180",
+  "testedAtUtc": "2026-12-04T07:10:05.031Z",
+  "portalVersion": "2100.0.121.1",
+  "result": "PASS",
+  "coverage": "QA fixture only",
+  "compile": {
+    "state": "Success",
+    "errors": 0,
+    "warnings": 0
+  },
+  "blockExports": [
+    {
+      "objectPath": "Main",
+      "sha256": "ddc6e50e2a02db217705b3c48f840c27916f66c0053262340b775f35a45009ab"
+    },
+    {
+      "objectPath": "BatchQaGroup/QA_Batch_Bool",
+      "sha256": "cf8cf932a012779b91b46dc0d12924f1b7f8810019774e4145c5299fcf06ff7f"
+    }
+  ],
+  "matchedExplicitAndBoundedAllExport": true,
+  "sourceFixtureUnchanged": true,
+  "physicalOperations": 0,
+  "tagTables": {
+    "count": 2,
+    "testedAtUtc": "2026-12-04T07:11:49.322Z",
+    "readback": "Named and bounded-all offline exports verified"
+  },
+  "tagTableRun": {
+    "testedAtUtc": "2026-12-04T07:11:49.322Z",
+    "sourceFixtureUnchanged": true,
+    "explicitStatus": "completed",
+    "boundedAllStatus": "completed",
+    "physicalOperations": 0
+  }
+}

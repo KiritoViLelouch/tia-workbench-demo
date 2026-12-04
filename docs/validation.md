@@ -6,6 +6,16 @@ A clean Windows checkout installed from the lockfile with Node.js 24.20.0 and np
 
 The MCP command completed a real loopback exchange with a synthetic endpoint and shut it down. The Selector demo confirmed imported values, SQLite reopen and Excel readback. Dependency audit reported zero advisories for the resolved install. See [getting started](getting-started.md) for commands.
 
+## Native V21 re-run
+
+On 2026-12-04 the development Workbench at `fad533b56fede2df6e97d4434e2ca7dbef75d180` ran its batch block and tag-table QA workflows on TIA Portal V21 build `2100.0.121.1`. Each run started its own headless Openness instance and used a new working copy of the closed, self-built QA fixture. The original fixture and the checked copy source remained unchanged.
+
+- **Blocks.** Imported one synthetic LAD block in the working copy, compiled the PLC software with zero errors and warnings, saved, closed, and reopened the copy. The named and bounded-all packages each contained the same two blocks and matched on the independently checked file hashes. Reusing an existing output folder caused a refusal before another block export.
+- **Tag tables.** Imported a synthetic QA table during setup, saved and reopened the copy, then verified named and bounded-all exports of two tables. This is a separate export run.
+- **Evidence boundary.** Both runs recorded zero physical operations. They did not exercise PLC simulation or runtime behavior. The image is a rendering of selected receipt fields; the source projects and raw receipts remain local.
+
+[Sanitized receipt](evidence/v21-offline-2026-12-04.json) · [Receipt image](images/native-v21-verification.png)
+
 ## Historical native observations
 
 Original records were imported into the development history at `f0e115c7c7799d3988c8ec343c290b86fae506bf`; the original executing source revision is not identified by either receipt. The native environment for the two export receipts was Windows, TIA Portal V21.0 build `2100.0.121.1`, with self-built working copies on November 23, 2026. The original unredacted records remain in the development history.

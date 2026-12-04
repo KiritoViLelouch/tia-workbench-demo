@@ -11,7 +11,7 @@
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-5b6877)](LICENSE)
 
 [English](README.md) · **简体中文**<br />
-[快速开始](#快速开始) · [工程流程](#工程流程) · [验证记录](#验证记录)
+[快速开始](#快速开始) · [工程流程](#工程流程) · [V21 原生验证](#v21-原生验证)
 
 </div>
 
@@ -47,6 +47,10 @@ npm test
 
 证据图从已支持的导出结构中提取类型化节点、关系和待核实项。每条证据带有文件标识、源对象路径、结果定位键和内容 SHA-256。关系可追溯到支撑它的记录。图指纹标识整组输入，不受文件传入顺序影响。
 
+<img src="docs/images/workbench-project-graph.png" alt="真实 Workbench 项目地图显示 HMI 到 PLC 的已观察与推断关系，以及 ClassicRun 的证据抽屉" width="100%" />
+
+<sub>完整开发版 Workbench 正在查看合成 PLC/HMI 案例。公开演示通过命令行输出对应的 JSON 证据。</sub>
+
 | `demo/graph.mjs` 的结果 | 依据 |
 | --- | --- |
 | **OBSERVED（已观察）** · `VirtualDemo.LampCommand` | PLC 导出直接记录了这个线圈。 |
@@ -67,18 +71,21 @@ npm test
 
 ### 发现桥接服务并检查工程证据
 
-MCP 客户端只接受数字格式的本机回环 HTTP 地址，并拒绝重定向。它与临时合成服务执行以下交互，再对排序后的工具描述符计算哈希。
+MCP 客户端只接受数字格式的本机回环 HTTP 地址，并拒绝重定向。它与临时合成服务交互，再对排序后的工具描述符计算哈希。
 
-```text
-initialize → notifications/initialized → tools/list
-结果：catalogSha256，portalBinding = "unknown"
-```
+<img src="docs/images/mcp-discovery-output.png" alt="MCP 演示实际输出初始化、初始化通知、工具枚举和待核实的 Portal 绑定状态" width="100%" />
 
-发现过程不会调用工具。项目索引和编译判定分别读取传入的工程资料。索引按项目身份与精确路径解析对象。编译判定遇到阻断性诊断时给出失败，只有目标与诊断覆盖的证据充足时才可能通过。 [MCP 客户端](engineering-agent/adapters/tia/discovery.mjs) · [项目索引](engineering-agent/project-index/index.mjs) · [编译判定](engineering-agent/project-index/compile-diagnostics.mjs)
+<sub>浏览器呈现的实际命令行输出，端点是临时本机测试服务。</sub>
+
+客户端依次发送 `initialize`、`notifications/initialized` 和分页的 `tools/list`。发现过程不会调用工具。项目索引和编译判定分别读取传入的工程资料。索引按项目身份与精确路径解析对象。编译判定遇到阻断性诊断时给出失败，只有目标与诊断覆盖的证据充足时才可能通过。 [MCP 客户端](engineering-agent/adapters/tia/discovery.mjs) · [项目索引](engineering-agent/project-index/index.mjs) · [编译判定](engineering-agent/project-index/compile-diagnostics.mjs)
 
 ### 按证据核验 BOM
 
 Selector 把 BOM 行关联到产品标识，同时保留原始工作表单元格。规则用已核验的证据判断产品属性，每条检查保留证据标识和仍需核实的输入，冲突声明也会保留。
+
+<img src="docs/images/selector-bom-review.png" alt="真实 Selector 界面显示四行合成物料、来源工作表和行号，以及待核实的信号链需求" width="100%" />
+
+<sub>完整开发版 Selector 导入公开演示生成的合成 XLSX 后的核查页面。画面保留了来源工作表、行号和复核状态。公开预览通过命令行运行规则和工作簿导出。</sub>
 
 | 演示案例 | 结果 |
 | --- | --- |
@@ -87,6 +94,16 @@ Selector 把 BOM 行关联到产品标识，同时保留原始工作表单元格
 | 不同证据对通道数的记载互相冲突 | `UNKNOWN` |
 
 演示会写入输入工作簿、SQLite 数据库和验证工作簿，随后重开数据库并回读导出的表格，核对原始单元格、数量、规则结果和证据标识。 [选型演示](selector/demo.mjs) · [工作簿输出指南](docs/getting-started.md#hardware-selection)
+
+## V21 原生验证
+
+2026-12-04，在本机安装的 TIA Portal V21 `2100.0.121.1` 上复验了开发版 Workbench。独立 QA 工作副本导入合成块后，软件编译为 **0 错误、0 警告**。保存并重开后导出两个程序块，具名和限定范围全量两种导出的 SHA-256 一致。另一轮隔离测试验证了两张 PLC 变量表的导出。两轮测试的源夹具都保持不变，实体操作均为 0。
+
+<img src="docs/images/native-v21-verification.png" alt="Workbench 原生 QA 回执显示编译零错误零警告、两个程序块、两张变量表和零实体操作" width="100%" />
+
+<sub>原生 QA 回执的字段截图。Openness 工作进程在无界面模式运行。公开演示无需原生桥接程序。</sub>
+
+[复验范围](docs/validation.md#native-v21-re-run) · [脱敏 JSON 回执](docs/evidence/v21-offline-2026-12-04.json)
 
 ## 验证记录
 
