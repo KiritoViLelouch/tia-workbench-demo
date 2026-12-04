@@ -2,9 +2,9 @@
 
 # TIA Workbench
 
-**Trace a PLC claim back to its evidence.**
+**An engineering workbench for understanding and verifying TIA Portal projects.**
 
-Inspect PLC/HMI exports, find the first ladder-logic counterexample, and check a bill of materials against its source data.
+Trace signals from HMI controls through PLC tags and ladder logic, check program behavior against a specification, and review hardware selection with evidence. The public preview runs offline and includes receipts from the development Workbench’s native V21 verification.
 
 [![Offline CI](https://github.com/KiritoViLelouch/tia-workbench-demo/actions/workflows/offline.yml/badge.svg?branch=main)](https://github.com/KiritoViLelouch/tia-workbench-demo/actions/workflows/offline.yml)
 [![Node.js 24.15+](https://img.shields.io/badge/Node.js-24.15%2B-0f766e)](#quick-start)
@@ -15,9 +15,9 @@ Inspect PLC/HMI exports, find the first ladder-logic counterexample, and check a
 
 </div>
 
-<img src="docs/images/truth-table-mismatch.png" alt="TIA Workbench truth-table comparator showing two differences between AND and OR, with the first counterexample at input 01" width="100%" />
+<img src="docs/images/workbench-project-overview.png" alt="Workbench project overview showing ladder logic, PID, HMI, hardware and networks, and data blocks, with a signal trace from an HMI control to PLC logic" width="100%" />
 
-<sub>The offline comparator, running with two synthetic inputs. At A=0 and B=1, the specification expects 0 and the candidate returns 1.</sub>
+<sub>The development Workbench maps program structures and signal relationships from a synthetic PLC/HMI export. Each link identifies what was observed or inferred from the source material.</sub>
 
 ## Quick start
 
@@ -63,11 +63,11 @@ The graph turns supported export structures into typed nodes, relations, and gap
 
 The comparator aligns two complete, single-output truth tables by input bit pattern. It supports 1–10 named inputs, rejects invalid or duplicate assignments, and returns the disagreement count and the first counterexample in a fixed order.
 
-In the screenshot above, the OR candidate disagrees with the AND specification on two rows. Select **AND 对 AND**, then **载入示例** (load example) and **比较真值表** (compare) to re-run the check with the corrected series-contact case. All four rows match.
+Run the comparison with the series-contact example shown below. Select **AND 对 AND**, then **载入示例** (load example) and **比较真值表** (compare). The corrected candidate matches all four rows.
 
-<img src="docs/images/truth-table-match.png" alt="The same comparator showing that all four rows match after selecting the corrected AND case" width="100%" />
+<img src="docs/images/truth-table-match.png" alt="Offline logic check showing matches on all four rows for the series-contact example" width="100%" />
 
-<sub>The corrected synthetic case in the same offline comparator. <a href="demo/ladder.mjs">Run both cases from the command line</a>.</sub>
+<sub>The corrected synthetic case in the offline comparator. <a href="demo/ladder.mjs">Run both cases from the command line</a>.</sub>
 
 ### Discover a bridge and inspect engineering evidence
 

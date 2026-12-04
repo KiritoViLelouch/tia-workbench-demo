@@ -2,9 +2,9 @@
 
 # TIA Workbench
 
-**让每条 PLC 工程结论都能回到证据。**
+**面向 TIA Portal 项目的工程分析与验证工作台。**
 
-读懂 PLC/HMI 导出，找到梯形图的首个逻辑反例，按原始资料核验物料清单。
+从 HMI 控件追踪到 PLC 变量和梯形逻辑，按预期核验程序，并依据原始资料复核硬件选型。公开版可离线运行，随附完整开发版在 V21 上的原生验证回执。
 
 [![离线 CI](https://github.com/KiritoViLelouch/tia-workbench-demo/actions/workflows/offline.yml/badge.svg?branch=main)](https://github.com/KiritoViLelouch/tia-workbench-demo/actions/workflows/offline.yml)
 [![Node.js 24.15+](https://img.shields.io/badge/Node.js-24.15%2B-0f766e)](#快速开始)
@@ -15,9 +15,9 @@
 
 </div>
 
-<img src="docs/images/truth-table-mismatch.png" alt="TIA Workbench 真值表比较器显示 AND 与 OR 的两处差异，首个反例为输入 01" width="100%" />
+<img src="docs/images/workbench-project-overview.png" alt="Workbench 项目地图显示梯形逻辑、PID、HMI、硬件网络和数据块，并列出从 HMI 控件到 PLC 逻辑的信号关系" width="100%" />
 
-<sub>离线比较器正在检查一组合成输入。A=0、B=1 时，预期输出 0，候选实际输出 1。</sub>
+<sub>完整开发版 Workbench 从合成 PLC/HMI 导出生成项目地图。信号路径区分资料中直接观察到的关系和基于资料推断的关系。</sub>
 
 ## 快速开始
 
@@ -63,11 +63,11 @@ npm test
 
 比较器按输入位组合对齐两张完整的单输出真值表，支持 1–10 个命名输入。它会拒绝无效或重复的赋值，统计差异，并按固定顺序返回首个反例。
 
-首页截图中的 OR 候选与 AND 预期有两行不一致。选择 **AND 对 AND**，点击 **载入示例** 和 **比较真值表**，即可复核修正为串联触点的案例。四行全部一致。
+要复核下图的串联触点案例，选择 **AND 对 AND**，再点击 **载入示例** 和 **比较真值表**。修正后的逻辑在四种输入组合下均符合预期。
 
-<img src="docs/images/truth-table-match.png" alt="同一真值表比较器在选用修正后的 AND 案例后显示四行全部匹配" width="100%" />
+<img src="docs/images/truth-table-match.png" alt="离线逻辑检查显示串联触点案例的四种输入组合均符合预期" width="100%" />
 
-<sub>同一个离线比较器显示修正后的结果。<a href="demo/ladder.mjs">可用命令行复跑两个案例</a>。</sub>
+<sub>离线比较器显示修正后的结果。<a href="demo/ladder.mjs">可用命令行复跑两个案例</a>。</sub>
 
 ### 发现桥接服务并检查工程证据
 
